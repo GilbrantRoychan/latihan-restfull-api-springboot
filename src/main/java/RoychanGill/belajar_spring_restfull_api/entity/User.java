@@ -1,0 +1,33 @@
+package RoychanGill.belajar_spring_restfull_api.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
+
+@Entity
+@Table(name = "users")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class User {
+
+    @Id
+    private String username;
+
+    private  String  password;
+
+    private  String  name;
+
+    private  String  token;
+
+    @Column(name = "token_expired_at")
+    private  Long  tokenExpiredAt;
+
+    @OneToMany(mappedBy = "user")
+    private List<Contact> contacts;
+
+
+}
