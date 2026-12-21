@@ -131,5 +131,50 @@ public class AuthControllerTest {
         });
     }
 
+    @Test
+    void userDeleteTest()throws  Exception{
+
+        User user = new User().builder()
+                .name("test")
+                .username("test")
+                .password("test")
+                .token("test")
+                .tokenExpiredAt(System.currentTimeMillis() + 100000L)
+                .build();
+
+        repository.save(user);
+
+
+        mockMvc.perform(
+                delete("/api/auth/logout")
+                        .header("X-API-TOKEN","test")
+                        .accept(MediaType.APPLICATION_JSON)
+
+        ).andExpectAll(
+                status().isOk()
+        ).andDo(result -> {
+            WebResponse<String > response = mapper.readValue (result.getResponse().getContentAsString(), new TypeReference<WebResponse<String > >() {
+            });
+
+            Assertions.assertNull(response.getErrors());
+        });
+    }
+
+    @Test
+    void userDeleteUnauthorized()throws  Exception{
+
+        mockMvc.perform(
+                delete("/api/auth/logout")
+                        .accept(MediaType.APPLICATION_JSON)
+
+        ).andExpectAll(
+                status().isUnauthorized()
+        ).andDo(result -> {
+            WebResponse<String > response = mapper.readValue (result.getResponse().getContentAsString(), new TypeReference<WebResponse<String > >() {
+            });
+
+            Assertions.assertNotNull(response.getErrors());
+        });
+    }
 
 }
