@@ -50,6 +50,8 @@ public class AuthService {
         return  System.currentTimeMillis() + (1000 * 16 * 24 * 30);
     }
 
+
+    @Transactional
     public void userLogout(User user) {
         // cek di controller
         user.setToken(null);
