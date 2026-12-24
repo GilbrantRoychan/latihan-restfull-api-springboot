@@ -26,7 +26,7 @@ public class Address {
     private  String  country;
 
     @Column(name = "postal_code")
-    private  String  postalId;
+    private  String  postalCode;
 
 
     @ManyToOne

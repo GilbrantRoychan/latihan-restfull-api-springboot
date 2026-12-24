@@ -37,6 +37,7 @@ Response Body:
   
 
   "data": {
+    "id": "Random_string",
     "street": "123 Main St",
     "city": "Anytown",
     "province": "CA",

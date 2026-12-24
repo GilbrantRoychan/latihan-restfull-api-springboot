@@ -24,7 +24,7 @@ public class AuthService {
 
 
     @Transactional
-    public TokenResponse login(LoginUserRequest request){
+    public TokenResponse login(LoginUserRequest  request){
         validationService.validate(request);
 
         User user = repository.findById(request.getUsername()).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Username or password wrong"));
