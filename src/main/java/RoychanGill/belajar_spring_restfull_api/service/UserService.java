@@ -49,7 +49,7 @@ public class UserService {
 
     public  UserResponse get(User user){
         return  UserResponse.builder()
-                .username(user.getName())
+                .username(user.getUsername())
                 .name(user.getName())
                 .build();
     }
